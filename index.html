@@ -16,17 +16,25 @@
       .fondo {
         background-color: red;
       }
+      .borde-5 {
+        border: 5px;
+      }
+      .borde-div {
+        border: black solid;
+      }
     </style>
   </head>
   <body>
     <h1>Sesión javascript 1</h1>
+    <input type="text" id="nombre" placeholder="David" value="Paco" />
+    <div class="borde-div"></div>
     <div class="cuadro sombra">
       <script>
         console.log("Hola mundo!!"); //Escribir en la consola (Depurar)
         document.write("Hola Javascript"); //Escribir en el documento
         document.write("<h1>Título chuleta</h1>");
         let miNombre = "David"; //Crear variable (clase)
-        document.write("Hola " + miNombre + " que tal");
+        document.write("Hola " + miNombre + " que ");
         console.log(miNombre);
         let div = document.querySelector(".cuadro");
         console.log(div);
@@ -34,6 +42,33 @@
         div.classList.remove("sombra"); //quitar clase sombra
         div.classList.add("fondo"); //añadir clase
         //Mola JS
+        let apellido = "Cristóbal";
+        document.write("Hola " + " " + miNombre + " " + apellido);
+        const miDiv = document.querySelector(".cuadro"); //Añadir constante
+        console.log(miDiv.innerHTML); //Ver lo que hay dentro
+        console.log(miDiv.classList);
+        miDiv.classList.add("borde-5");
+        miDiv.classList.remove("borde-5");
+        miDiv.innerHTML = "<h1>?</h1>"; //Meter contenido dentro
+        const inputNombre = document.querySelector("#nombre");
+        console.log(inputNombre.placeholder);
+        inputNombre.value = "Maricarmen";
+        function saludar(saludo) {
+          console.log(saludo);
+        }
+        saludar("Hola");
+        saludar("Bacalao"); //Para llamar a la funcion (())
+        miDiv.addEventListener("click", contador); //escuchador de evento
+        let cuenta = 0;
+        function contador() {
+          console.log("cuenta vale: " + cuenta);
+          cuenta = cuenta + 1;
+        }
+        inputNombre.addEventListener("change");
+        function escribir(){
+          inputNombre.innerHTML = "#resultado"
+        }
+        
       </script>
     </div>
   </body>
